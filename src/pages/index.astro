@@ -1,19 +1,204 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Markdown from '../components/Markdown.astro';
-
-const explainer = `
-An Astro website can go way beyond static pages - on the right platform.
-
-Netlify supports not only [Streaming SSR](https://docs.astro.build/en/guides/server-side-rendering/#html-streaming) and fast [Edge Middleware](https://docs.astro.build/en/guides/middleware/), but also [on-demand revalidation](https://www.netlify.com/blog/cache-tags-and-purge-api-on-netlify/) and [stale-while-revalidate](https://www.netlify.com/blog/swr-and-fine-grained-cache-control/). 
-Any page or data can be rebuilt only when needed, without site visitors ever getting a performance hit.
-`;
 ---
 
-<Layout title="Welcome to Astro.">
-    <h1 class="mb-10">Netlify Platform Starter for Astro</h1>
-    <Markdown content={explainer} class="mb-10 text-lg" />
-    <p>
-        <a href="https://docs.netlify.com/frameworks/astro/" class="btn btn-lg sm:min-w-64">Read the Docs</a>
-    </p>
+<Layout title="Jornal Estudantil | Notícias da Escola">
+    <section id="inicio" class="grid gap-10 pb-12 pt-6 sm:grid-cols-[1.2fr_0.8fr] sm:items-center sm:pt-12">
+        <div class="flex flex-col gap-6">
+            <span class="badge badge-sun w-fit">Edição especial de março</span>
+            <h1>Um jornal feito por estudantes, para informar, inspirar e conectar.</h1>
+            <p class="text-lg text-muted">
+                Notícias sobre esportes, grêmio, eventos e estudos. Conteúdo colaborativo que valoriza as vozes da
+                escola e destaca iniciativas que transformam o dia a dia.
+            </p>
+            <div class="flex flex-wrap gap-3">
+                <a class="btn btn-lg" href="#noticias">Ver destaques</a>
+                <a class="btn btn-outline btn-lg" href="#participar">Participar</a>
+            </div>
+            <div class="grid gap-4 sm:grid-cols-3">
+                <div class="rounded-2xl border border-ink/10 bg-cream/80 p-4 shadow-sm">
+                    <p class="text-2xl font-semibold text-ink">2</p>
+                    <p class="text-xs uppercase tracking-[0.2em] text-muted">Edições por mês</p>
+                </div>
+                <div class="rounded-2xl border border-ink/10 bg-cream/80 p-4 shadow-sm">
+                    <p class="text-2xl font-semibold text-ink">14</p>
+                    <p class="text-xs uppercase tracking-[0.2em] text-muted">Clubes ativos</p>
+                </div>
+                <div class="rounded-2xl border border-ink/10 bg-cream/80 p-4 shadow-sm">
+                    <p class="text-2xl font-semibold text-ink">6</p>
+                    <p class="text-xs uppercase tracking-[0.2em] text-muted">Projetos em destaque</p>
+                </div>
+            </div>
+        </div>
+        <div class="rounded-3xl border border-ink/10 bg-forest p-8 text-cream shadow-lg">
+            <p class="badge badge-rose mb-4 w-fit bg-cream/15 text-cream">Destaque do mês</p>
+            <h2 class="text-3xl text-cream">Projeto de estudo coletivo aumenta desempenho em 20%</h2>
+            <p class="mt-4 text-cream/80">
+                Uma rede de tutoria entre turmas fortaleceu as revisões e trouxe ganhos em matemática e redação.
+            </p>
+            <div class="mt-6 flex flex-wrap gap-3 text-sm text-cream/70">
+                <span class="rounded-full border border-cream/30 px-3 py-1">Equipe de Estudos</span>
+                <span class="rounded-full border border-cream/30 px-3 py-1">Entrevistas</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="noticias" class="py-12">
+        <div class="flex flex-col gap-3 pb-6 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+                <p class="text-xs uppercase tracking-[0.3em] text-muted">Destaques</p>
+                <h2>Notícias principais da semana</h2>
+            </div>
+            <p class="text-sm text-muted">Atualizado toda segunda e quinta-feira.</p>
+        </div>
+        <div class="grid gap-6 sm:grid-cols-3">
+            <article class="flex h-full flex-col gap-4 rounded-3xl border border-ink/10 bg-white/70 p-6 shadow-sm">
+                <span class="badge badge-forest w-fit">Esportes</span>
+                <h3>Equipe de vôlei conquista final regional após campanha invicta</h3>
+                <p class="text-sm text-muted">
+                    Treinos integrados com o professor de educação física renderam jogos mais rápidos e precisos.
+                </p>
+                <p class="text-xs uppercase tracking-[0.25em] text-ink/60">Redação Esportiva · 6 min</p>
+            </article>
+            <article class="flex h-full flex-col gap-4 rounded-3xl border border-ink/10 bg-white/70 p-6 shadow-sm">
+                <span class="badge badge-forest w-fit">Grêmio</span>
+                <h3>Assembleia estudantil define metas para inclusão e bem-estar</h3>
+                <p class="text-sm text-muted">
+                    O grêmio aprovou novas ações de acolhimento e um mural de escuta ativa.
+                </p>
+                <p class="text-xs uppercase tracking-[0.25em] text-ink/60">Comissão de Comunicação · 4 min</p>
+            </article>
+            <article class="flex h-full flex-col gap-4 rounded-3xl border border-ink/10 bg-white/70 p-6 shadow-sm">
+                <span class="badge badge-forest w-fit">Eventos</span>
+                <h3>Feira de Ciências traz oficinas de robótica e energias renováveis</h3>
+                <p class="text-sm text-muted">
+                    Alunos do ensino médio apresentarão protótipos abertos para visitação.
+                </p>
+                <p class="text-xs uppercase tracking-[0.25em] text-ink/60">Equipe de Eventos · 5 min</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="py-12">
+        <div class="flex flex-col gap-3 pb-6 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+                <p class="text-xs uppercase tracking-[0.3em] text-muted">Categorias</p>
+                <h2>Explore as editorias do jornal</h2>
+            </div>
+            <p class="text-sm text-muted">Conteúdo organizado para facilitar a leitura.</p>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div id="noticias" class="rounded-2xl border border-ink/10 bg-cream/90 p-5">
+                <h3 class="mb-2">Notícias da Escola</h3>
+                <p class="text-sm text-muted">
+                    Cobertura dos fatos mais importantes da semana, com foco em comunidade e projetos.
+                </p>
+            </div>
+            <div id="esportes" class="rounded-2xl border border-ink/10 bg-cream/90 p-5">
+                <h3 class="mb-2">Esportes e Lazer</h3>
+                <p class="text-sm text-muted">
+                    Resultados de campeonatos, treinos e histórias de superação dos times.
+                </p>
+            </div>
+            <div id="gremio" class="rounded-2xl border border-ink/10 bg-cream/90 p-5">
+                <h3 class="mb-2">Grêmio Estudantil</h3>
+                <p class="text-sm text-muted">
+                    Decisões, pautas e oportunidades de participação ativa dos estudantes.
+                </p>
+            </div>
+            <div id="eventos" class="rounded-2xl border border-ink/10 bg-cream/90 p-5">
+                <h3 class="mb-2">Eventos e Cultura</h3>
+                <p class="text-sm text-muted">
+                    Agenda cultural, feiras, saraus e encontros que movimentam a escola.
+                </p>
+            </div>
+            <div id="estudos" class="rounded-2xl border border-ink/10 bg-cream/90 p-5">
+                <h3 class="mb-2">Estudos e Aprendizagem</h3>
+                <p class="text-sm text-muted">
+                    Dicas, trilhas de estudo e novidades sobre olimpíadas e projetos acadêmicos.
+                </p>
+            </div>
+            <div id="opiniao" class="rounded-2xl border border-ink/10 bg-cream/90 p-5">
+                <h3 class="mb-2">Opinião e Debate</h3>
+                <p class="text-sm text-muted">
+                    Textos autorais, cartas abertas e discussões que ampliam o diálogo.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="estudos" class="grid gap-8 py-12 sm:grid-cols-[1.1fr_0.9fr]">
+        <div class="flex flex-col gap-5 rounded-3xl border border-ink/10 bg-white/80 p-8 shadow-sm">
+            <div>
+                <p class="text-xs uppercase tracking-[0.3em] text-muted">Estudos</p>
+                <h2>Notícias e dicas sobre aprendizagem</h2>
+            </div>
+            <div class="grid gap-4">
+                <div class="flex flex-col gap-2 rounded-2xl border border-ink/10 bg-cream/70 p-4">
+                    <span class="badge badge-sun w-fit">Guia rápido</span>
+                    <h3 class="text-lg">Como organizar um roteiro de estudos para a semana de provas</h3>
+                    <p class="text-sm text-muted">Checklist com metas diárias, revisão ativa e pausas estratégicas.</p>
+                </div>
+                <div class="flex flex-col gap-2 rounded-2xl border border-ink/10 bg-cream/70 p-4">
+                    <span class="badge badge-sun w-fit">Sala de aula</span>
+                    <h3 class="text-lg">Projeto interdisciplinar une Biologia e História local</h3>
+                    <p class="text-sm text-muted">
+                        Turmas pesquisaram a biodiversidade do bairro e criaram um mapa colaborativo.
+                    </p>
+                </div>
+                <div class="flex flex-col gap-2 rounded-2xl border border-ink/10 bg-cream/70 p-4">
+                    <span class="badge badge-sun w-fit">Oportunidades</span>
+                    <h3 class="text-lg">Olimpíadas de conhecimento: calendário e dicas de inscrição</h3>
+                    <p class="text-sm text-muted">Editais abertos para matemática, redação e iniciação científica.</p>
+                </div>
+            </div>
+        </div>
+        <aside class="flex h-full flex-col gap-6 rounded-3xl border border-ink/10 bg-forest p-8 text-cream">
+            <div>
+                <p class="text-xs uppercase tracking-[0.3em] text-cream/70">Agenda</p>
+                <h2 class="text-cream">Eventos que vão movimentar a escola</h2>
+            </div>
+            <div class="flex flex-col gap-4">
+                <div class="rounded-2xl border border-cream/20 bg-cream/10 p-4">
+                    <p class="text-sm uppercase tracking-[0.2em] text-cream/70">12 de março</p>
+                    <p class="text-lg font-semibold">Jornada Literária</p>
+                    <p class="text-sm text-cream/70">Rodas de leitura e encontro com autores locais.</p>
+                </div>
+                <div class="rounded-2xl border border-cream/20 bg-cream/10 p-4">
+                    <p class="text-sm uppercase tracking-[0.2em] text-cream/70">18 de março</p>
+                    <p class="text-lg font-semibold">Circuito de Esportes</p>
+                    <p class="text-sm text-cream/70">Interclasses com futsal, vôlei e basquete.</p>
+                </div>
+                <div class="rounded-2xl border border-cream/20 bg-cream/10 p-4">
+                    <p class="text-sm uppercase tracking-[0.2em] text-cream/70">26 de março</p>
+                    <p class="text-lg font-semibold">Semana da Sustentabilidade</p>
+                    <p class="text-sm text-cream/70">Mutirão verde e mostra de projetos.</p>
+                </div>
+            </div>
+        </aside>
+    </section>
+
+    <section id="participar" class="py-12">
+        <div class="grid gap-6 rounded-3xl border border-ink/10 bg-cream/90 p-8 sm:grid-cols-[1.1fr_0.9fr] sm:items-center">
+            <div class="flex flex-col gap-4">
+                <p class="text-xs uppercase tracking-[0.3em] text-muted">Participação</p>
+                <h2>Envie sua pauta ou matéria</h2>
+                <p class="text-sm text-muted">
+                    O jornal é colaborativo. Sugira entrevistas, conte histórias da sua turma ou indique eventos que
+                    merecem cobertura.
+                </p>
+            </div>
+            <div class="flex flex-col gap-3">
+                <div class="rounded-2xl border border-ink/10 bg-white/80 p-4">
+                    <p class="text-sm font-semibold">Canal de Pautas</p>
+                    <p class="text-sm text-muted">Envie ideias para esportes, grêmio, estudos ou eventos.</p>
+                </div>
+                <div class="rounded-2xl border border-ink/10 bg-white/80 p-4">
+                    <p class="text-sm font-semibold">Equipe de Redação</p>
+                    <p class="text-sm text-muted">Reuniões abertas às quartas às 12h15 na biblioteca.</p>
+                </div>
+                <a class="btn" href="#">Quero participar</a>
+            </div>
+        </div>
+    </section>
 </Layout>

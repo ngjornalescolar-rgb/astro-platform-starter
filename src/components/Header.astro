@@ -1,30 +1,32 @@
 ---
-import Logo from '../components/Logo.astro';
-
 const navItems = [
-    { linkText: 'Home', href: '/' },
-    { linkText: 'Revalidation', href: '/revalidation' },
-    { linkText: 'Image CDN', href: '/image-cdn' },
-    { linkText: 'Edge Function', href: '/edge' },
-    { linkText: 'Blobs', href: '/blobs' }
+    { linkText: 'Início', href: '#inicio' },
+    { linkText: 'Notícias', href: '#noticias' },
+    { linkText: 'Esportes', href: '#esportes' },
+    { linkText: 'Grêmio', href: '#gremio' },
+    { linkText: 'Eventos', href: '#eventos' },
+    { linkText: 'Estudos', href: '#estudos' }
 ];
 ---
 
-<nav class="flex flex-wrap items-center gap-4 pt-6 pb-16 sm:pt-12 sm:pb-24">
-    <a href="/">
-        <Logo />
+<nav class="flex flex-col gap-6 pt-6 pb-12 sm:flex-row sm:items-center sm:justify-between sm:pt-10 sm:pb-16">
+    <a href="/" class="flex items-center gap-3 no-underline">
+        <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-forest text-cream font-semibold">JE</span>
+        <div>
+            <p class="text-lg font-semibold tracking-tight">Jornal Estudantil</p>
+            <p class="text-xs uppercase tracking-[0.3em] text-muted">Voz da Escola</p>
+        </div>
     </a>
-    {
-        !!navItems?.length && (
-            <ul class="flex flex-wrap gap-x-4 gap-y-1">
-                {navItems.map((item) => (
-                    <li>
-                        <a href={item.href} class="inline-block px-1.5 py-1 sm:px-3 sm:py-2">
-                            {item.linkText}
-                        </a>
-                    </li>
-                ))}
-            </ul>
-        )
-    }
+    <div class="flex flex-wrap items-center gap-4">
+        <ul class="flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
+            {navItems.map((item) => (
+                <li>
+                    <a href={item.href} class="inline-block px-2 py-1 no-underline hover:opacity-70">
+                        {item.linkText}
+                    </a>
+                </li>
+            ))}
+        </ul>
+        <a href="#participar" class="btn btn-outline">Envie sua pauta</a>
+    </div>
 </nav>
