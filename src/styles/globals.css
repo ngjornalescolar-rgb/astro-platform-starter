@@ -1,25 +1,39 @@
 @import 'tailwindcss';
 
 @theme {
-    --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-    --color-primary: #f67280;
-    --color-primary-content: #101828;
-    --color-complementary: #355c7d;
-    --background-image-noise: linear-gradient(
-            to bottom,
-            color-mix(in oklab, var(--color-gray-950) 0%, transparent),
-            color-mix(in oklab, var(--color-gray-950) 100%, transparent)
-        ),
-        url('/images/noise.png');
+    --font-sans: 'Source Sans 3', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
+    --font-serif: 'Playfair Display', ui-serif, Georgia, serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+
+    --color-ink: #1c1f2a;
+    --color-muted: #4b5563;
+    --color-forest: #1f5b4a;
+    --color-sun: #f2b53c;
+    --color-rose: #d05c4e;
+    --color-cream: #f6f1e7;
+    --color-sand: #efe5d3;
+    --color-slate: #2f3b47;
+
+    --background-image-paper: radial-gradient(circle at 20% 20%, #f2b53c40, transparent 42%),
+        radial-gradient(circle at 80% 0%, #1f5b4a38, transparent 38%),
+        linear-gradient(180deg, #f6f1e7 0%, #efe5d3 48%, #f7f2e9 100%);
+    --background-image-texture: linear-gradient(to bottom, transparent, #efe5d3b3), url('/images/noise.png');
 }
 
 @layer base {
     h1 {
-        @apply text-4xl font-bold tracking-tight sm:text-5xl;
+        @apply text-4xl font-semibold tracking-tight sm:text-5xl;
+        font-family: var(--font-serif);
     }
 
     h2 {
-        @apply text-2xl font-bold sm:text-3xl;
+        @apply text-2xl font-semibold sm:text-3xl;
+        font-family: var(--font-serif);
+    }
+
+    h3 {
+        @apply text-xl font-semibold sm:text-2xl;
+        font-family: var(--font-serif);
     }
 
     a:not(.btn) {
@@ -31,7 +45,8 @@
     }
 
     :not(pre) > code {
-        @apply px-1 py-0.5 font-mono rounded bg-gray-900 text-primary;
+        @apply px-1 py-0.5 font-mono rounded text-cream;
+        background-color: var(--color-slate);
         font-size: 0.9em;
     }
 }
@@ -56,17 +71,30 @@
     }
 
     .btn {
-        @apply inline-flex items-center justify-center gap-2 bg-primary text-primary-content cursor-pointer text-center font-semibold no-underline transition-colors;
+        @apply inline-flex items-center justify-center gap-2 text-center font-semibold no-underline cursor-pointer transition-colors;
+        color: var(--color-cream);
+        background-color: var(--color-forest);
         padding: var(--btn-py, 0.875rem) var(--btn-px, 1.25rem);
         font-size: var(--btn-font-size, 0.875rem);
         border-radius: var(--btn-border-radius, 0.25rem);
 
         &:hover {
-            @apply bg-primary/85;
+            background-color: #1f5b4ae6;
         }
 
         &:disabled {
-            @apply text-gray-400 bg-gray-700;
+            @apply text-gray-400;
+            background-color: #374151;
+        }
+    }
+
+    .btn-outline {
+        @apply border text-forest bg-transparent;
+        border-color: var(--color-forest);
+
+        &:hover {
+            color: var(--color-cream);
+            background-color: var(--color-forest);
         }
     }
 
@@ -74,5 +102,29 @@
         --btn-font-size: 1.125rem;
         --btn-px: 1.5rem;
         --btn-py: 1.125rem;
+    }
+
+    .badge {
+        @apply inline-flex items-center px-3 py-1 text-xs font-semibold uppercase;
+        letter-spacing: 0.025em;
+        border-radius: 999px;
+    }
+
+    .badge-sun {
+        color: var(--color-ink);
+        background-color: #f2b53c33;
+        background-color: color-mix(in oklab, var(--color-sun) 20%, transparent);
+    }
+
+    .badge-rose {
+        color: var(--color-rose);
+        background-color: #d05c4e26;
+        background-color: color-mix(in oklab, var(--color-rose) 15%, transparent);
+    }
+
+    .badge-forest {
+        color: var(--color-forest);
+        background-color: #1f5b4a26;
+        background-color: color-mix(in oklab, var(--color-forest) 15%, transparent);
     }
 }
